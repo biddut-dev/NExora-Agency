@@ -85,21 +85,22 @@ function getFallbackResponse(message: string): string {
 }
 
 export async function POST(req: Request) {
+  let lastUserMessage = "";
   try {
     const { messages } = await req.json();
 
     if (!messages || !Array.isArray(messages)) {
       return NextResponse.json(
-        { success: false, error: "Invalid requests. Messages array required." },
+        { success: false, error: "Invalid request. Messages array required." },
         { status: 400 }
       );
     }
 
+    lastUserMessage = messages[messages.length - 1]?.content || "";
     const apiKey = process.env.OPENAI_API_KEY;
     
     // If API key is missing, empty, or placeholder, fall back to rules-based responder
     if (!apiKey || apiKey.trim() === "" || apiKey.includes("your_openai_api_key")) {
-      const lastUserMessage = messages[messages.length - 1]?.content || "";
       const reply = getFallbackResponse(lastUserMessage);
       
       // Artificial short delay to feel like typing
@@ -138,20 +139,11 @@ export async function POST(req: Request) {
     console.error("OpenAI API call failed, falling back to static generator:", error);
     
     // Handle error gracefully, fall back to rules-based response
-    try {
-      const body = await req.clone().json();
-      const lastUserMessage = body.messages[body.messages.length - 1]?.content || "";
-      const reply = getFallbackResponse(lastUserMessage);
-      
-      return NextResponse.json({
-        success: true,
-        choices: [{ message: { role: "assistant", content: reply } }]
-      });
-    } catch {
-      return NextResponse.json({
-        success: true,
-        choices: [{ message: { role: "assistant", content: "I encountered a minor network issue. How can I help you today? Please feel free to check our services or write us on the Contact page!" } }]
-      });
-    }
+    const reply = getFallbackResponse(lastUserMessage);
+    
+    return NextResponse.json({
+      success: true,
+      choices: [{ message: { role: "assistant", content: reply } }]
+    });
   }
 }

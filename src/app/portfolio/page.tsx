@@ -295,49 +295,105 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          {/* Grid list of experts */}
+          {/* Zig Zag list of experts */}
           {filteredTeam.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
-              {filteredTeam.map((member) => (
-                <div
-                  key={member.memberId}
-                  onClick={() => setSelectedMember(member)}
-                  className="glass-card p-6 flex flex-col items-center text-center cursor-pointer group hover:border-accent-gold/45 duration-300"
-                >
-                  {/* Member Avatar */}
-                  <div className="w-24 h-24 rounded-full border-2 border-primary-crimson overflow-hidden p-1 mb-4 group-hover:border-accent-gold group-hover:scale-105 transition-all duration-300 flex-shrink-0">
-                    <img
-                      src={`images/team/${member.memberId}.png`}
-                      alt={member.name}
-                      className="w-full h-full rounded-full object-cover bg-bg-darker"
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        if (target.src.endsWith(".png")) {
-                          target.src = `images/team/${member.memberId}.jpg`;
-                        } else if (target.src.endsWith(".jpg")) {
-                          target.src = `images/team/${member.memberId}.jpeg`;
-                        } else {
-                          target.src = "https://www.w3schools.com/howto/img_avatar.png";
-                        }
-                      }}
-                    />
-                  </div>
+            <div className="flex flex-col gap-16 md:gap-20 w-full max-w-5xl mx-auto">
+              {filteredTeam.map((member, idx) => {
+                const isEven = idx % 2 === 0;
+                return (
+                  <div
+                    key={member.memberId}
+                    className={`flex flex-col ${
+                      isEven ? "md:flex-row" : "md:flex-row-reverse"
+                    } gap-8 md:gap-12 items-center justify-between p-6 md:p-8 glass-card group hover:border-accent-gold/40 duration-300 w-full`}
+                  >
+                    {/* Picture Column */}
+                    <div className="w-full md:w-[35%] flex items-center justify-center flex-shrink-0">
+                      <div 
+                        onClick={() => setSelectedMember(member)}
+                        className="w-56 h-56 md:w-64 md:h-64 rounded-2xl border-2 border-primary-crimson overflow-hidden p-1.5 shadow-lg group-hover:border-accent-gold group-hover:scale-[1.03] transition-all duration-300 flex-shrink-0 cursor-pointer relative bg-bg-darker"
+                      >
+                        <img
+                          src={`images/team/${member.memberId}.png`}
+                          alt={member.name}
+                          className="w-full h-full rounded-xl object-cover bg-bg-darker"
+                          onError={(e) => {
+                            const target = e.target as HTMLImageElement;
+                            if (target.src.endsWith(".png")) {
+                              target.src = `images/team/${member.memberId}.jpg`;
+                            } else if (target.src.endsWith(".jpg")) {
+                              target.src = `images/team/${member.memberId}.jpeg`;
+                            } else {
+                              target.src = "https://www.w3schools.com/howto/img_avatar.png";
+                            }
+                          }}
+                        />
+                      </div>
+                    </div>
 
-                  {/* Details */}
-                  <span className="text-[10px] text-accent-gold font-bold uppercase tracking-wider mb-1">
-                    {member.role}
-                  </span>
-                  <h3 className="text-base font-bold font-display text-text-white group-hover:text-accent-gold transition-colors mb-3">
-                    {member.name}
-                  </h3>
-                  <p className="text-text-muted text-xs leading-relaxed line-clamp-2 mb-4">
-                    {member.bio}
-                  </p>
-                  <span className="text-[10px] text-accent-gold border-b border-accent-gold/40 group-hover:border-accent-gold font-bold uppercase tracking-wide pb-0.5 mt-auto">
-                    View Portfolio
-                  </span>
-                </div>
-              ))}
+                    {/* Details Column */}
+                    <div className="w-full md:w-[65%] flex flex-col justify-center text-center md:text-left gap-4 md:px-6">
+                      <div>
+                        <span className="inline-flex text-[10px] text-accent-gold font-bold uppercase tracking-wider bg-primary-crimson/10 border border-accent-gold/25 px-2.5 py-1 rounded-full mb-2">
+                          {member.role}
+                        </span>
+                        <h3 className="text-xl md:text-2xl font-black font-display text-text-white group-hover:text-accent-gold transition-colors duration-300">
+                          {member.name}
+                        </h3>
+                      </div>
+                      
+                      <p className="text-text-muted text-xs md:text-sm leading-relaxed">
+                        {member.bio}
+                      </p>
+
+                      {/* Certifications (Show top 3) */}
+                      {member.certifications && member.certifications.length > 0 && (
+                        <div className="flex gap-2 flex-wrap justify-center md:justify-start">
+                          {member.certifications.slice(0, 3).map((cert, certIdx) => (
+                            <span
+                              key={certIdx}
+                              className="text-[9px] md:text-[10px] bg-border-glass text-text-white border border-border-glass/45 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1"
+                            >
+                              <Award className="w-3 h-3 text-accent-gold" />
+                              {cert}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      {/* Call-to-actions */}
+                      <div className="flex flex-col sm:flex-row gap-3 items-center justify-center md:justify-start mt-2">
+                        <button
+                          onClick={() => setSelectedMember(member)}
+                          className="btn-premium px-5 py-2.5 rounded-lg text-xs font-bold font-display cursor-pointer"
+                        >
+                          View Full Profile
+                        </button>
+                        <div className="flex gap-2">
+                          {member.email && (
+                            <a
+                              href={`mailto:${member.email}`}
+                              className="p-2 rounded-lg bg-bg-darker hover:bg-accent-gold/15 text-text-muted hover:text-accent-gold border border-border-glass transition-all cursor-pointer"
+                              title="Email Expert"
+                            >
+                              <Mail className="w-4 h-4" />
+                            </a>
+                          )}
+                          {member.phone && (
+                            <a
+                              href={`tel:${member.phone}`}
+                              className="p-2 rounded-lg bg-bg-darker hover:bg-accent-gold/15 text-text-muted hover:text-accent-gold border border-border-glass transition-all cursor-pointer"
+                              title="Call Expert"
+                            >
+                              <Phone className="w-4 h-4" />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           ) : (
             <p className="text-text-muted text-sm my-12 text-center">No experts match your search criteria.</p>

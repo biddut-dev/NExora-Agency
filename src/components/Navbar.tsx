@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, MessageSquareCode } from "lucide-react";
+import { Menu, X, MessageSquareCode, Sun, Moon } from "lucide-react";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -18,7 +18,29 @@ const navLinks = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const pathname = usePathname();
+
+  useEffect(() => {
+    // Initialize theme state on component mount
+    if (document.documentElement.classList.contains("dark")) {
+      setTheme("dark");
+    } else {
+      setTheme("light");
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "light" ? "dark" : "light";
+    if (nextTheme === "dark") {
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+    }
+    setTheme(nextTheme);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -79,6 +101,15 @@ export default function Navbar() {
           })}
           <li>
             <button
+              onClick={toggleTheme}
+              className="flex items-center justify-center p-2 rounded-full border border-border-glass text-text-muted hover:text-accent-gold transition-all duration-300 cursor-pointer mr-2 hover:scale-105"
+              aria-label="Toggle Theme"
+            >
+              {theme === "light" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-accent-gold" />}
+            </button>
+          </li>
+          <li>
+            <button
               onClick={triggerChatbot}
               className="flex items-center gap-1.5 ml-2 text-xs font-semibold px-3 py-1.5 rounded-full border border-accent-gold text-accent-gold hover:bg-accent-gold hover:text-bg-darker transition-all duration-300 cursor-pointer"
             >
@@ -120,6 +151,20 @@ export default function Navbar() {
               </Link>
             );
           })}
+          <button
+            onClick={toggleTheme}
+            className="flex items-center justify-center gap-2 py-2.5 rounded-md border border-border-glass text-text-muted hover:text-accent-gold transition-all duration-300 cursor-pointer font-semibold"
+          >
+            {theme === "light" ? (
+              <>
+                <Moon className="w-4.5 h-4.5" /> Switch to Dark Mode
+              </>
+            ) : (
+              <>
+                <Sun className="w-4.5 h-4.5 text-accent-gold" /> Switch to Light Mode
+              </>
+            )}
+          </button>
           <button
             onClick={triggerChatbot}
             className="flex items-center justify-center gap-2 mt-2 py-3 rounded-md bg-primary-crimson text-text-white font-bold hover:bg-accent-gold hover:text-bg-darker transition-all cursor-pointer"

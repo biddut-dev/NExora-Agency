@@ -246,12 +246,12 @@ export default function ChatbotWidget() {
           </div>
 
           {/* Quick Suggestions Chips */}
-          <div className="px-4 py-2 bg-black/60 border-t border-border-glass/20 flex gap-2 overflow-x-auto whitespace-nowrap scrollbar-none">
+          <div className="px-4 py-2.5 bg-bg-darker border-t border-border-glass/30 flex gap-2 overflow-x-auto whitespace-nowrap scrollbar-none">
             {SUGGESTED_QUESTIONS.map((q, idx) => (
               <button
                 key={idx}
                 onClick={() => handleSend(q)}
-                className="text-[11px] bg-border-glass/40 hover:bg-accent-gold/15 text-text-muted hover:text-accent-gold border border-border-glass px-2.5 py-1 rounded-full transition-all cursor-pointer"
+                className="text-[11px] bg-border-glass text-text-muted hover:text-accent-gold border border-border-glass/40 px-3 py-1 rounded-full transition-all cursor-pointer font-medium hover:bg-accent-gold/10"
               >
                 {q}
               </button>
@@ -267,7 +267,7 @@ export default function ChatbotWidget() {
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={handleKeyPress}
-              className="flex-1 bg-black/60 border border-border-glass rounded-lg px-3 py-2 text-sm text-text-white focus:outline-none focus:border-accent-gold transition-colors"
+              className="flex-1 bg-bg-dark border border-border-glass rounded-lg px-3 py-2 text-sm text-text-white focus:outline-none focus:border-accent-gold transition-colors"
             />
             <button
               onClick={() => handleSend(inputValue)}

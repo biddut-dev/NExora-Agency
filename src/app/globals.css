@@ -4,52 +4,89 @@
   --font-sans: var(--font-inter), sans-serif;
   --font-display: var(--font-outfit), sans-serif;
 
-  /* White and Blue Theme mappings */
-  --color-bg-dark: #ffffff; /* Primary page background (White) */
-  --color-bg-darker: #f8fafc; /* Secondary background/footer (Slate-50) */
-  --color-bg-card: rgba(255, 255, 255, 0.85); /* Glass card background */
+  /* CSS Variable Theme mappings */
+  --color-bg-dark: var(--bg-dark);
+  --color-bg-darker: var(--bg-darker);
+  --color-bg-card: var(--bg-card);
   
-  --color-primary-crimson: #2563eb; /* Primary brand color (Royal Blue) */
-  --color-accent-gold: #0ea5e9; /* Brand Accent color (Sky Blue - no gold!) */
+  --color-primary-crimson: var(--primary-crimson);
+  --color-accent-gold: var(--accent-gold);
   
-  --color-text-white: #0f172a; /* Body text color (Slate-900) */
-  --color-text-muted: #475569; /* Secondary text color (Slate-600) */
+  --color-text-white: var(--text-white);
+  --color-text-muted: var(--text-muted);
 
-  --color-border-glass: rgba(37, 99, 235, 0.15); /* Light blue glass border */
-  --color-border-glass-glow: rgba(37, 99, 235, 0.25);
-  --color-border-gold: rgba(14, 165, 233, 0.25);
+  --color-border-glass: var(--border-glass);
+  --color-border-glass-glow: var(--border-glass-glow);
+  --color-border-gold: var(--border-gold);
 
   --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 :root {
   color-scheme: light;
+  --bg-dark: #ffffff; /* Primary page background (White) */
+  --bg-darker: #f8fafc; /* Secondary background/footer (Slate-50) */
+  --bg-card: rgba(255, 255, 255, 0.85); /* Glass card background */
+  
+  --primary-crimson: #2563eb; /* Primary brand color (Royal Blue) */
+  --accent-gold: #0ea5e9; /* Brand Accent color (Sky Blue) */
+  
+  --text-white: #0f172a; /* Body text color (Slate-900) */
+  --text-muted: #475569; /* Secondary text color (Slate-600) */
+
+  --border-glass: rgba(37, 99, 235, 0.15); /* Light blue glass border */
+  --border-glass-glow: rgba(37, 99, 235, 0.25);
+  --border-gold: rgba(14, 165, 233, 0.25);
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-dark: #0a0f1d; /* Deep Dark Space */
+  --bg-darker: #050814; /* Even Darker Black/Blue */
+  --bg-card: rgba(10, 15, 29, 0.8); /* Dark Glass Card */
+  
+  --primary-crimson: #dc2626; /* Crimson Red */
+  --accent-gold: #f59e0b; /* Amber Gold */
+  
+  --text-white: #f8fafc; /* Light Body text (Slate-50) */
+  --text-muted: #94a3b8; /* Muted Light text (Slate-400) */
+
+  --border-glass: rgba(220, 38, 38, 0.15); /* Crimson glass border */
+  --border-glass-glow: rgba(220, 38, 38, 0.25);
+  --border-gold: rgba(245, 158, 11, 0.25);
 }
 
 body {
-  background-color: #ffffff;
+  background-color: var(--bg-dark);
   background-image: 
     radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.06) 0%, transparent 50%),
     radial-gradient(circle at 20% 80%, rgba(14, 165, 233, 0.04) 0%, transparent 50%);
   background-attachment: fixed;
-  color: #0f172a;
+  color: var(--text-white);
   font-family: var(--font-inter), sans-serif;
   overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Custom Scrollbar for light blue theme */
+html.dark body {
+  background-image: 
+    radial-gradient(circle at 80% 20%, rgba(220, 38, 38, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(245, 158, 11, 0.06) 0%, transparent 50%);
+}
+
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: var(--bg-darker);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(37, 99, 235, 0.25);
+  background: var(--border-glass-glow);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(14, 165, 233, 0.45);
+  background: var(--accent-gold);
 }
 
 /* Base link reset styling */
@@ -60,54 +97,54 @@ a {
 }
 
 a:hover {
-  color: #2563eb;
+  color: var(--primary-crimson);
 }
 
-/* Glassmorphism Cards for light theme */
+/* Glassmorphism Cards */
 .glass-card {
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--bg-card);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(37, 99, 235, 0.15);
+  border: 1px solid var(--border-glass);
   border-radius: 12px;
-  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.06);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .glass-card:hover {
-  border-color: rgba(14, 165, 233, 0.35);
-  box-shadow: 0 12px 40px 0 rgba(37, 99, 235, 0.12);
+  border-color: var(--border-glass-glow);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.15);
 }
 
 /* Glassmorphism Nav */
 .glass-nav {
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--bg-card);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(37, 99, 235, 0.12);
+  border-bottom: 1px solid var(--border-glass);
 }
 
-/* Text Gradients (adapted for light theme: Slate to Blue/Sky) */
+/* Text Gradients */
 .text-gradient-gold {
-  background: linear-gradient(135deg, #0f172a 30%, #2563eb 80%, #0ea5e9 100%);
+  background: linear-gradient(135deg, var(--text-white) 30%, var(--primary-crimson) 80%, var(--accent-gold) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gradient-crimson {
-  background: linear-gradient(135deg, #1e3b8a 0%, #2563eb 70%, #3b82f6 100%);
+  background: linear-gradient(135deg, var(--primary-crimson) 0%, var(--accent-gold) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Premium Buttons in Blue/Sky */
+/* Premium Buttons */
 .btn-premium {
   position: relative;
   overflow: hidden;
   transition: all 0.3s ease;
-  background: linear-gradient(135deg, #1e40af, #2563eb);
+  background: linear-gradient(135deg, var(--primary-crimson), var(--accent-gold));
   border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
   color: #ffffff !important;
 }
 
@@ -132,26 +169,25 @@ a:hover {
 }
 
 .btn-premium:hover {
-  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  opacity: 0.95;
   color: #ffffff !important;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
-  border-color: #2563eb;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
 }
 
 .btn-premium-outline {
   background: transparent;
-  border: 1px solid rgba(37, 99, 235, 0.45);
-  color: #2563eb;
-  box-shadow: 0 0 10px rgba(37, 99, 235, 0.03);
+  border: 1px solid var(--primary-crimson);
+  color: var(--primary-crimson);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.02);
   transition: all 0.3s ease;
 }
 
 .btn-premium-outline:hover {
-  background: rgba(37, 99, 235, 0.06);
-  box-shadow: 0 0 15px rgba(37, 99, 235, 0.12);
+  background: var(--border-glass);
+  box-shadow: 0 0 15px var(--border-glass-glow);
   transform: translateY(-2px);
-  color: #1d4ed8;
+  color: var(--primary-crimson);
 }
 
 /* Ensure white text inside any element styled with a brand-blue background */
@@ -162,33 +198,33 @@ a:hover {
   color: #ffffff !important;
 }
 
-/* Light-mode Input reset rules */
+/* Theme input/form overrides */
 input, textarea, select {
-  background-color: #ffffff !important;
-  border: 1px solid rgba(37, 99, 235, 0.15) !important;
-  color: #0f172a !important;
+  background-color: var(--bg-dark) !important;
+  border: 1px solid var(--border-glass) !important;
+  color: var(--text-white) !important;
 }
 
 input::placeholder, textarea::placeholder {
-  color: #94a3b8 !important;
+  color: var(--text-muted) !important;
 }
 
 input:focus, textarea:focus, select:focus {
   outline: none;
-  border-color: #2563eb !important;
-  box-shadow: 0 0 8px rgba(37, 99, 235, 0.15) !important;
+  border-color: var(--primary-crimson) !important;
+  box-shadow: 0 0 8px var(--border-glass-glow) !important;
 }
 
-/* ChatbotWidget Light Mode Overrides */
+/* ChatbotWidget theme overrides */
 div.bg-black\/45 {
-  background-color: #f8fafc !important; /* light body background */
+  background-color: var(--bg-darker) !important;
 }
 
 /* User chat bubble */
 .self-end.flex-row-reverse .bg-primary-crimson {
-  background-color: #2563eb !important;
+  background-color: var(--primary-crimson) !important;
   color: #ffffff !important;
-  border-color: rgba(37, 99, 235, 0.2) !important;
+  border-color: var(--border-glass) !important;
 }
 .self-end.flex-row-reverse .bg-primary-crimson * {
   color: #ffffff !important;
@@ -196,17 +232,17 @@ div.bg-black\/45 {
 
 /* Bot chat bubble */
 .self-start .bg-bg-dark {
-  background-color: #ffffff !important;
-  border: 1px solid #e2e8f0 !important;
-  color: #0f172a !important;
+  background-color: var(--bg-dark) !important;
+  border: 1px solid var(--border-glass) !important;
+  color: var(--text-white) !important;
 }
 .self-start .bg-bg-dark * {
-  color: #0f172a !important;
+  color: var(--text-white) !important;
 }
 
 /* Chat footer input container */
 .bg-bg-darker {
-  background-color: #f1f5f9 !important;
+  background-color: var(--bg-darker) !important;
 }
 
 /* Dialog header details text color overrides */
@@ -219,3 +255,4 @@ div.bg-black\/45 {
 .bg-gradient-to-r.from-primary-crimson button {
   color: #ffffff !important;
 }
+
